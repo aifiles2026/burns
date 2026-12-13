@@ -158,6 +158,9 @@ footer .baston{margin-top:16px}
 .copos i{position:absolute;top:-20px;color:#B9C9DD;font-style:normal;animation:caer linear infinite;opacity:.75}
 @keyframes caer{to{transform:translate(30px,105vh) rotate(240deg)}}
 @media(prefers-reduced-motion:reduce){.copos{display:none}}
+.yt{margin:14px 0 4px;border-radius:14px;overflow:hidden;border:2px solid var(--rojo);box-shadow:0 6px 18px rgba(0,0,0,.12);background:#000}
+.yt-marco{position:relative;aspect-ratio:16/9}
+.yt-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -295,6 +298,9 @@ const PROMO_AGRANDA = { img:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 /* VIDEO DE PORTADA — solo se muestra en la pantalla de inicio. Sin video por ahora: const VIDEO = null; */
 const VIDEO = null;
 
+/* VIDEO DE YOUTUBE EN EL INICIO — se reproduce con sonido al tocar play. Para quitarlo: const YT = null; */
+const YT = {id:"qcH_Ghm4if8", titulo:"SanLuis · Son tan buenos los recuerdos, Navidad"};
+
 /* Botones de inicio: [id, título, subtítulo, clases, enlace externo opcional] */
 const BOTONES = [
   ["navidad","Navidad 2026","Catálogo navideño CocinArte","grande rojo","https://cocinarte2026.github.io/cocinarte-navidad2026/"],
@@ -328,7 +334,7 @@ const chips = arr => `<ul class="chips">${arr.map(x=>`<li>${e(x)}</li>`).join(""
 
 const VISTAS = {
   inicio(){
-    return (VIDEO?`<div class="intro"><video src="${VIDEO.src}" poster="${VIDEO.poster}" autoplay muted loop playsinline preload="auto" aria-label="Video CocinArte"></video><div class="pie-video"><button class="sonido" type="button">Activar sonido</button></div></div>`:"") + [PROMO_TAMALES,PROMO,PROMO_AGRANDA].filter(Boolean).map(P=>P.dia?`<a class="promo" href="#menu" data-dia="${DIAS.indexOf(P.dia)}"><img src="${P.img}" alt="${e(P.alt)}"></a>`:`<div class="promo"><img src="${P.img}" alt="${e(P.alt)}"></div>`).join("") + `<div class="botones">${BOTONES.map(([id,t,s,c,url])=>`<a class="bt ${c}" href="${url||"#"+id}"${url?' target="_blank" rel="noopener"':""}><b>${e(t)}</b>${s?`<span>${e(s)}</span>`:""}</a>`).join("")}</div>`;
+    return (YT?`<div class="yt"><div class="yt-marco"><iframe src="https://www.youtube-nocookie.com/embed/${YT.id}?rel=0&playsinline=1" title="${e(YT.titulo)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>`:"") + (VIDEO?`<div class="intro"><video src="${VIDEO.src}" poster="${VIDEO.poster}" autoplay muted loop playsinline preload="auto" aria-label="Video CocinArte"></video><div class="pie-video"><button class="sonido" type="button">Activar sonido</button></div></div>`:"") + [PROMO_TAMALES,PROMO,PROMO_AGRANDA].filter(Boolean).map(P=>P.dia?`<a class="promo" href="#menu" data-dia="${DIAS.indexOf(P.dia)}"><img src="${P.img}" alt="${e(P.alt)}"></a>`:`<div class="promo"><img src="${P.img}" alt="${e(P.alt)}"></div>`).join("") + `<div class="botones">${BOTONES.map(([id,t,s,c,url])=>`<a class="bt ${c}" href="${url||"#"+id}"${url?' target="_blank" rel="noopener"':""}><b>${e(t)}</b>${s?`<span>${e(s)}</span>`:""}</a>`).join("")}</div>`;
   },
   menu(){
     const d = MENU[DIAS[diaActivo]];
