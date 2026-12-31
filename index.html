@@ -187,31 +187,32 @@ footer .baston{margin-top:16px}
    ===================================================================== */
 const DIAS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 
-/* 1. MENÚ DE LA SEMANA (solo platos fuertes) — semana del 28 de diciembre 2026 al 2 de enero 2027
+/* 1. MENÚ DE LA SEMANA (solo platos fuertes) — semana del 4 al 9 de enero 2027
    Para marcar un plato como vegetariano (hojita verde), termine el nombre con  *V
    "precio" es opcional: solo si el especial de ese día no cuesta el precio normal. */
 const MENU = {
   "Lunes": {
-    fuertes: ["Pollo encebollado","Trozos de cerdo con papas","Flauta de queso con pico de gallo *V","Torta de lentejas en salsa verde *V"],
-    especial: "Olla de carne"
+    fuertes: ["Filete de tilapia en salsa rosada","Fajitas de res strogonoff","Queso argentino con salsa de fresa *V","Croqueta de plátano maduro con frijol y aderezo de natilla *V"],
+    especial: "Sopa azteca"
   },
   "Martes": {
-    fuertes: ["Bistec de res en salsa oscura de hongos","Filete de pescado a la plancha con sofrito de olores","Arroz jardinero con cerdo","Pastel de tortilla con soya vegana *V"],
-    especial: "Alforja tica: chicharrones, ensalada, frijoles molidos, queso y patacón"
+    fuertes: ["Bistec de cerdo en salsa hawaiana","Arroz cantonés con pollo y huevo","Pastelón caribeño","Chop suey vegano *V"],
+    especial: "Alitas en salsa BBQ"
   },
   "Miércoles": {
-    fuertes: ["Chuleta de cerdo natural con salteado de cebolla","Pollo en salsa aurora","Spaghetti a la boloñesa","Rollo de pollo con tocineta en salsa dorada"],
-    especial: "Spaghetti napolitano"
+    fuertes: ["Filete de pescado a la Orly","Burrito de pollo grill","Carne desmechada en salsa con vegetales","Tomate relleno de hongos gratinado *V"],
+    especial: "Hamburguesa artesanal de res a la parrilla o hamburguesa tejana de pollo"
   },
   "Jueves": {
-    fuertes: ["Filete de tilapia en salsa tártara","Estofado de res","Pollo en salsa de culantro","Albóndigas de soya en salsa teriyaki *V"],
-    especial: "Chifrijo"
+    fuertes: ["Bistec de res en salsa de limón","Pollo al horno con ajonjolí","Pastel de papa con atún","Sopa negra *V"],
+    especial: "Costilla de cerdo en salsa BBQ con ensalada, papas fritas, bebida y postre"
   },
   "Viernes": {
-    fuertes: ["Feriado 1 de enero: cafetería cerrada. ¡Feliz Año 2027!"]
+    fuertes: ["Chuleta ahumada en salsa mostaza miel","Pollo con vegetales estilo ranchero","Penne con carne molida y jamón","Chile relleno de arroz y hongos *V"],
+    especial: "Nachos de carne mechada"
   },
   "Sábado": {
-    fuertes: ["Pollo a la milanesa en salsa rosada","Trozos de res a la pimienta con chile y cebolla"]
+    fuertes: ["Costilla de res entomatada","Dedos de pollo a la milanesa en salsa rosada","Tornillitos en salsa florentina con queso *V"]
   }
 };
 
@@ -220,7 +221,7 @@ const PRECIO_ESPECIAL = "₡1.230";
 const PRECIO_REGULAR_ESPECIAL = "₡3.000";
 const ESPECIALES = DIAS.filter(d=>MENU[d].especial).map(d=>[d,MENU[d].especial,MENU[d].precio||PRECIO_ESPECIAL]);
 
-/* 2b. IMÁGENES DE LOS ESPECIALES — pendientes para la semana del 28 de diciembre al 1 de enero. */
+/* 2b. IMÁGENES DE LOS ESPECIALES — pendientes para la semana del 4 al 8 de enero. */
 const ESPECIAL_IMG = {};
 
 /* 3. COMBOS DESAYUNO — [nombre, detalle, precio con descuento, precio regular] */
